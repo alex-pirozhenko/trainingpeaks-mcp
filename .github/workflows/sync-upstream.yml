@@ -28,10 +28,12 @@ jobs:
         run: |
           git config --global user.name "alex-pirozhenko-bot"
           git config --global user.email "alex.pirozhenko+bot@gmail.com"
-          
-          # Create and switch to a temporary sync branch from main
-          git checkout -b sync-upstream-temp origin/main
-          
+
+          # Merge directly into the checked-out main branch. create-pull-request
+          # needs the working base branch to exist on the remote (to reset back
+          # to it afterward), so we can't merge on a local-only temp branch.
+          git checkout main
+
           # Attempt to merge upstream main
           if git merge upstream/main --no-edit; then
             echo "Merge succeeded without conflicts."
